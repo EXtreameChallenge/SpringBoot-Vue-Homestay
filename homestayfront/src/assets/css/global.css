@@ -1,0 +1,37 @@
+/* Global CSS - Claude Design Style */
+
+/* Reset & Base */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Inter', 'Noto Serif SC', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: #FAF9F5;
+  color: #1A1612;
+}
+
+/* Page-level utility classes */
+.page-container {
+  padding: 24px;
+  max-width: 100%;
+}
+
+.page-title {
+  font-size: 20px;
+  font-weight: 600;
+  color: #1A1612;
+  margin-bottom: 20px;
+}
+
+.page-subtitle {
+  font-size: 13px;
+  color: #7C7468;
+  margin-bottom: 20px;
+}

@@ -1,0 +1,745 @@
+/* ============================================
+   Claude Design Theme - Element Plus Override
+   Warm, approachable, clean aesthetic
+   ============================================ */
+
+/* --- Google Fonts: Inter + Noto Serif SC --- */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Serif+SC:wght@400;600;700&display=swap');
+
+/* --- CSS Custom Properties (Claude Design Tokens) --- */
+:root {
+  /* Background - warm cream tones */
+  --claude-bg: #FAF9F5;
+  --claude-bg-muted: #F5F0E8;
+  --claude-bg-card: #FFFFFF;
+  --claude-bg-warm: #F0EBE1;
+
+  /* Text - warm browns */
+  --claude-text-primary: #1A1612;
+  --claude-text-secondary: #2D2926;
+  --claude-text-muted: #7C7468;
+  --claude-text-light: #9B9485;
+
+  /* Accent - warm amber/terracotta */
+  --claude-accent-primary: #B8865C;
+  --claude-accent-hover: #A6763F;
+  --claude-accent-light: #D4B896;
+  --claude-accent-input-border: #DDD5C8;
+  --claude-accent-ring: #B8865C;
+
+  /* Border - warm tones */
+  --claude-border: #E5DDD2;
+  --claude-border-light: #EDE8DF;
+
+  /* Status - warm variants */
+  --claude-success: #5B8C5A;
+  --claude-warning: #D4A057;
+  --claude-danger: #C45C5C;
+  --claude-info: #8B7E74;
+
+  /* Sidebar */
+  --claude-sidebar-bg: #F5F0E8;
+  --claude-sidebar-border: #DDD5C8;
+
+  /* Chart - warm palette */
+  --claude-chart-1: #D4B896;
+  --claude-chart-2: #B8865C;
+  --claude-chart-3: #8B6F4E;
+  --claude-chart-4: #5B8C5A;
+  --claude-chart-5: #C45C5C;
+
+  /* Radius - slightly larger, softer */
+  --claude-radius: 8px;
+  --claude-radius-lg: 10px;
+  --claude-radius-xl: 14px;
+
+  /* Shadow - warm-toned */
+  --claude-shadow-sm: 0 1px 3px 0 rgba(120, 100, 80, 0.06);
+  --claude-shadow-md: 0 4px 8px -1px rgba(120, 100, 80, 0.08), 0 2px 4px -2px rgba(120, 100, 80, 0.05);
+  --claude-shadow-lg: 0 10px 20px -3px rgba(120, 100, 80, 0.1), 0 4px 8px -4px rgba(120, 100, 80, 0.06);
+
+  /* Legacy compatibility (map old vercel vars to new claude vars) */
+  --vercel-bg: var(--claude-bg);
+  --vercel-bg-muted: var(--claude-bg-muted);
+  --vercel-bg-card: var(--claude-bg-card);
+  --vercel-text-primary: var(--claude-text-primary);
+  --vercel-text-secondary: var(--claude-text-secondary);
+  --vercel-text-muted: var(--claude-text-muted);
+  --vercel-accent-primary: var(--claude-accent-primary);
+  --vercel-border: var(--claude-border);
+  --vercel-sidebar-bg: var(--claude-sidebar-bg);
+  --vercel-sidebar-border: var(--claude-sidebar-border);
+  --vercel-radius: var(--claude-radius);
+  --vercel-radius-lg: var(--claude-radius-lg);
+  --vercel-shadow-sm: var(--claude-shadow-sm);
+  --vercel-shadow-md: var(--claude-shadow-md);
+}
+
+/* --- Global Body & Font --- */
+body {
+  font-family: 'Inter', 'Noto Serif SC', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  color: var(--claude-text-primary);
+  background-color: var(--claude-bg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ============================================
+   Element Plus CSS Variable Overrides
+   ============================================ */
+
+/* --- Main Colors --- */
+:root {
+  --el-color-primary: #B8865C !important;
+  --el-color-primary-light-3: #CEAA82 !important;
+  --el-color-primary-light-5: #DBBF9E !important;
+  --el-color-primary-light-7: #E8D4BC !important;
+  --el-color-primary-light-8: #EEDFC8 !important;
+  --el-color-primary-light-9: #F5F0E8 !important;
+  --el-color-primary-dark-2: #A6763F !important;
+
+  --el-color-success: #5B8C5A !important;
+  --el-color-success-light-3: #7DA97C !important;
+  --el-color-success-light-5: #9FC09E !important;
+  --el-color-success-light-7: #C1D7C0 !important;
+  --el-color-success-light-8: #D3E3D2 !important;
+  --el-color-success-light-9: #EBF3EA !important;
+  --el-color-success-dark-2: #4A7349 !important;
+
+  --el-color-warning: #D4A057 !important;
+  --el-color-warning-light-3: #DFB679 !important;
+  --el-color-warning-light-5: #EACC9B !important;
+  --el-color-warning-light-7: #F2DFBD !important;
+  --el-color-warning-light-8: #F7E9CF !important;
+  --el-color-warning-light-9: #FBF4E8 !important;
+  --el-color-warning-dark-2: #B8863E !important;
+
+  --el-color-danger: #C45C5C !important;
+  --el-color-danger-light-3: #D37D7D !important;
+  --el-color-danger-light-5: #E09E9E !important;
+  --el-color-danger-light-7: #EDC0C0 !important;
+  --el-color-danger-light-8: #F3D1D1 !important;
+  --el-color-danger-light-9: #FAEAEA !important;
+  --el-color-danger-dark-2: #A84848 !important;
+
+  --el-color-info: #8B7E74 !important;
+  --el-color-info-light-3: #A89D94 !important;
+  --el-color-info-light-5: #C4BAB2 !important;
+  --el-color-info-light-7: #DDD6D0 !important;
+  --el-color-info-light-8: #E8E3DE !important;
+  --el-color-info-light-9: #F5F2EF !important;
+  --el-color-info-dark-2: #6E635A !important;
+
+  /* Background */
+  --el-bg-color: #FFFFFF !important;
+  --el-bg-color-page: #FAF9F5 !important;
+  --el-bg-color-overlay: #FFFFFF !important;
+
+  /* Text */
+  --el-text-color-primary: #1A1612 !important;
+  --el-text-color-regular: #2D2926 !important;
+  --el-text-color-secondary: #7C7468 !important;
+  --el-text-color-placeholder: #9B9485 !important;
+  --el-text-color-disabled: #C4BAB2 !important;
+
+  /* Border */
+  --el-border-color: #E5DDD2 !important;
+  --el-border-color-light: #EDE8DF !important;
+  --el-border-color-lighter: #F5F0E8 !important;
+  --el-border-color-extra-light: #FAF9F5 !important;
+  --el-border-color-dark: #D4CCC0 !important;
+  --el-border-color-darker: #9B9485 !important;
+
+  /* Fill */
+  --el-fill-color: #F5F0E8 !important;
+  --el-fill-color-light: #FAF9F5 !important;
+  --el-fill-color-lighter: #FFFFFF !important;
+  --el-fill-color-blank: #FFFFFF !important;
+  --el-fill-color-dark: #E5DDD2 !important;
+
+  /* Border Radius */
+  --el-border-radius-base: 8px !important;
+  --el-border-radius-small: 6px !important;
+  --el-border-radius-round: 22px !important;
+  --el-border-radius-circle: 100% !important;
+
+  /* Font */
+  --el-font-family: 'Inter', 'Noto Serif SC', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif !important;
+  --el-font-size-base: 14px !important;
+  --el-font-size-small: 13px !important;
+  --el-font-size-extra-small: 12px !important;
+
+  /* Box Shadow */
+  --el-box-shadow: 0 4px 8px -1px rgba(120, 100, 80, 0.08), 0 2px 4px -2px rgba(120, 100, 80, 0.05) !important;
+  --el-box-shadow-light: 0 1px 3px 0 rgba(120, 100, 80, 0.06) !important;
+  --el-box-shadow-lighter: 0 0 0 0 rgba(0, 0, 0, 0) !important;
+  --el-box-shadow-dark: 0 10px 20px -3px rgba(120, 100, 80, 0.12), 0 4px 8px -4px rgba(120, 100, 80, 0.08) !important;
+
+  /* Mask */
+  --el-mask-color: rgba(26, 22, 18, 0.5) !important;
+
+  /* Disabled */
+  --el-disabled-bg-color: #F5F0E8 !important;
+  --el-disabled-text-color: #C4BAB2 !important;
+  --el-disabled-border-color: #EDE8DF !important;
+}
+
+/* ============================================
+   Component-Specific Overrides
+   ============================================ */
+
+/* --- Button: Primary = Warm Amber, soft style --- */
+.el-button--primary {
+  background-color: #B8865C !important;
+  border-color: #B8865C !important;
+  color: #FFFFFF !important;
+  font-weight: 500 !important;
+  border-radius: 8px !important;
+  transition: all 0.2s ease !important;
+}
+
+.el-button--primary:hover,
+.el-button--primary:focus {
+  background-color: #A6763F !important;
+  border-color: #A6763F !important;
+}
+
+.el-button--primary:active {
+  background-color: #946830 !important;
+  border-color: #946830 !important;
+}
+
+/* --- Button: Default = Secondary (warm light) --- */
+.el-button--default {
+  background-color: #F5F0E8 !important;
+  border-color: #E5DDD2 !important;
+  color: #2D2926 !important;
+  font-weight: 500 !important;
+  border-radius: 8px !important;
+}
+
+.el-button--default:hover,
+.el-button--default:focus {
+  background-color: #EDE8DF !important;
+  border-color: #D4CCC0 !important;
+  color: #1A1612 !important;
+}
+
+/* --- Button: Success = Warm Green --- */
+.el-button--success {
+  background-color: #5B8C5A !important;
+  border-color: #5B8C5A !important;
+  color: #FFFFFF !important;
+}
+
+.el-button--success:hover,
+.el-button--success:focus {
+  background-color: #4A7349 !important;
+  border-color: #4A7349 !important;
+}
+
+/* --- Button: Warning = Warm Amber --- */
+.el-button--warning {
+  background-color: #D4A057 !important;
+  border-color: #D4A057 !important;
+  color: #FFFFFF !important;
+}
+
+.el-button--warning:hover,
+.el-button--warning:focus {
+  background-color: #B8863E !important;
+  border-color: #B8863E !important;
+}
+
+/* --- Button: Danger = Warm Red --- */
+.el-button--danger {
+  background-color: #C45C5C !important;
+  border-color: #C45C5C !important;
+  color: #FFFFFF !important;
+}
+
+.el-button--danger:hover,
+.el-button--danger:focus {
+  background-color: #A84848 !important;
+  border-color: #A84848 !important;
+}
+
+/* --- Button: Text / Ghost style --- */
+.el-button--text {
+  color: #2D2926 !important;
+}
+
+.el-button--text:hover {
+  color: #B8865C !important;
+}
+
+/* --- Input --- */
+.el-input__wrapper {
+  border-radius: 8px !important;
+  box-shadow: 0 0 0 1px #DDD5C8 inset !important;
+  background-color: #FFFFFF !important;
+  transition: box-shadow 0.2s ease !important;
+}
+
+.el-input__wrapper:hover {
+  box-shadow: 0 0 0 1px #C4BAB2 inset !important;
+}
+
+.el-input__wrapper.is-focus {
+  box-shadow: 0 0 0 1px #B8865C inset, 0 0 0 3px rgba(184, 134, 92, 0.12) !important;
+}
+
+/* --- Select / Dropdown --- */
+.el-select .el-input__wrapper {
+  border-radius: 8px !important;
+}
+
+.el-select-dropdown {
+  border: 1px solid #E5DDD2 !important;
+  border-radius: 10px !important;
+  box-shadow: 0 4px 8px -1px rgba(120, 100, 80, 0.08), 0 2px 4px -2px rgba(120, 100, 80, 0.05) !important;
+  background-color: #FFFFFF !important;
+}
+
+.el-select-dropdown__item.is-hovering {
+  background-color: #F5F0E8 !important;
+}
+
+.el-select-dropdown__item.is-selected {
+  color: #B8865C !important;
+  font-weight: 600 !important;
+}
+
+/* --- Table --- */
+.el-table {
+  --el-table-border-color: #E5DDD2;
+  --el-table-header-bg-color: #F5F0E8;
+  --el-table-header-text-color: #7C7468;
+  --el-table-row-hover-bg-color: #FAF9F5;
+  --el-table-text-color: #2D2926;
+  --el-table-current-row-bg-color: #F5F0E8;
+  font-size: 13px !important;
+  border-radius: 10px !important;
+  overflow: hidden;
+}
+
+.el-table th.el-table__cell {
+  background-color: #F5F0E8 !important;
+  color: #7C7468 !important;
+  font-weight: 500 !important;
+  font-size: 12px !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.03em !important;
+  border-bottom: 1px solid #E5DDD2 !important;
+}
+
+.el-table td.el-table__cell {
+  border-bottom: 1px solid #EDE8DF !important;
+}
+
+.el-table--striped .el-table__body tr.el-table__row--striped td.el-table__cell {
+  background-color: #FAF9F5 !important;
+}
+
+.el-table .el-table__body tr:hover > td.el-table__cell {
+  background-color: #F5F0E8 !important;
+}
+
+/* --- Dialog --- */
+.el-dialog {
+  border-radius: 14px !important;
+  border: 1px solid #E5DDD2 !important;
+  box-shadow: 0 10px 20px -3px rgba(120, 100, 80, 0.12), 0 4px 8px -4px rgba(120, 100, 80, 0.08) !important;
+  overflow: hidden;
+}
+
+.el-dialog__header {
+  border-bottom: 1px solid #EDE8DF !important;
+  padding: 16px 20px !important;
+}
+
+.el-dialog__title {
+  font-weight: 600 !important;
+  color: #1A1612 !important;
+  font-size: 16px !important;
+}
+
+.el-dialog__body {
+  padding: 20px !important;
+}
+
+.el-dialog__footer {
+  border-top: 1px solid #EDE8DF !important;
+  padding: 12px 20px !important;
+}
+
+/* --- Card --- */
+.el-card {
+  border: 1px solid #E5DDD2 !important;
+  border-radius: 10px !important;
+  box-shadow: var(--claude-shadow-sm) !important;
+  color: #2D2926 !important;
+  background-color: #FFFFFF !important;
+}
+
+.el-card__header {
+  border-bottom: 1px solid #EDE8DF !important;
+  font-weight: 600 !important;
+  color: #1A1612 !important;
+}
+
+/* --- Menu / Sidebar --- */
+.el-menu {
+  border-right: 1px solid #DDD5C8 !important;
+  background-color: #F5F0E8 !important;
+}
+
+.el-menu-item,
+.el-sub-menu__title {
+  color: #7C7468 !important;
+  font-size: 13px !important;
+  transition: all 0.2s ease !important;
+  border-radius: 8px !important;
+  margin: 2px 8px !important;
+}
+
+.el-menu-item:hover,
+.el-sub-menu__title:hover {
+  background-color: #EDE8DF !important;
+  color: #1A1612 !important;
+}
+
+.el-menu-item.is-active {
+  background-color: #EDE8DF !important;
+  color: #B8865C !important;
+  font-weight: 600 !important;
+}
+
+.el-sub-menu.is-active > .el-sub-menu__title {
+  color: #B8865C !important;
+}
+
+.el-menu--collapse .el-menu-item,
+.el-menu--collapse .el-sub-menu__title {
+  margin: 2px 4px !important;
+}
+
+/* --- Tabs --- */
+.el-tabs--card > .el-tabs__header {
+  border-bottom: 1px solid #E5DDD2 !important;
+}
+
+.el-tabs--card > .el-tabs__header .el-tabs__nav {
+  border: 1px solid #E5DDD2 !important;
+  border-bottom: none !important;
+  border-radius: 8px 8px 0 0 !important;
+}
+
+.el-tabs--card > .el-tabs__header .el-tabs__item {
+  border-bottom: 1px solid transparent !important;
+  color: #7C7468 !important;
+  font-size: 13px !important;
+  transition: all 0.2s ease !important;
+}
+
+.el-tabs--card > .el-tabs__header .el-tabs__item.is-active {
+  background-color: #FFFFFF !important;
+  border-bottom-color: #FFFFFF !important;
+  color: #B8865C !important;
+  font-weight: 600 !important;
+}
+
+.el-tabs--card > .el-tabs__header .el-tabs__item:hover {
+  color: #B8865C !important;
+}
+
+/* --- Tabs: default line style --- */
+.el-tabs__active-bar {
+  background-color: #B8865C !important;
+}
+
+.el-tabs__item.is-active {
+  color: #B8865C !important;
+}
+
+.el-tabs__item:hover {
+  color: #B8865C !important;
+}
+
+/* --- Pagination --- */
+.el-pagination {
+  --el-pagination-button-bg-color: #F5F0E8;
+  --el-pagination-hover-color: #B8865C;
+}
+
+.el-pager li {
+  border-radius: 8px !important;
+  font-weight: 500 !important;
+  color: #2D2926 !important;
+}
+
+.el-pager li.is-active {
+  background-color: #B8865C !important;
+  color: #FFFFFF !important;
+}
+
+.el-pager li:hover {
+  color: #B8865C !important;
+}
+
+/* --- Tag / Badge --- */
+.el-tag {
+  border-radius: 6px !important;
+  font-size: 12px !important;
+  font-weight: 500 !important;
+}
+
+.el-tag--success {
+  --el-tag-bg-color: #EBF3EA !important;
+  --el-tag-border-color: #C1D7C0 !important;
+  --el-tag-text-color: #4A7349 !important;
+}
+
+.el-tag--warning {
+  --el-tag-bg-color: #FBF4E8 !important;
+  --el-tag-border-color: #F2DFBD !important;
+  --el-tag-text-color: #B8863E !important;
+}
+
+.el-tag--danger {
+  --el-tag-bg-color: #FAEAEA !important;
+  --el-tag-border-color: #EDC0C0 !important;
+  --el-tag-text-color: #A84848 !important;
+}
+
+.el-tag--info {
+  --el-tag-bg-color: #F5F2EF !important;
+  --el-tag-border-color: #DDD6D0 !important;
+  --el-tag-text-color: #6E635A !important;
+}
+
+/* --- Form --- */
+.el-form-item__label {
+  color: #2D2926 !important;
+  font-weight: 500 !important;
+  font-size: 13px !important;
+}
+
+/* --- Radio --- */
+.el-radio-button__inner {
+  border-radius: 8px !important;
+  font-weight: 500 !important;
+}
+
+.el-radio-button__original-radio:checked + .el-radio-button__inner {
+  background-color: #B8865C !important;
+  border-color: #B8865C !important;
+  box-shadow: -1px 0 0 0 #B8865C !important;
+}
+
+/* --- Switch --- */
+.el-switch.is-checked .el-switch__core {
+  background-color: #B8865C !important;
+  border-color: #B8865C !important;
+}
+
+/* --- Link --- */
+.el-link {
+  color: #2D2926 !important;
+  font-weight: 500 !important;
+}
+
+.el-link:hover {
+  color: #B8865C !important;
+}
+
+.el-link--primary {
+  --el-link-text-color: #B8865C !important;
+  --el-link-hover-text-color: #A6763F !important;
+}
+
+/* --- Dropdown --- */
+.el-dropdown-menu {
+  border: 1px solid #E5DDD2 !important;
+  border-radius: 10px !important;
+  box-shadow: 0 4px 8px -1px rgba(120, 100, 80, 0.08), 0 2px 4px -2px rgba(120, 100, 80, 0.05) !important;
+  padding: 4px !important;
+  background-color: #FFFFFF !important;
+}
+
+.el-dropdown-menu__item {
+  border-radius: 6px !important;
+  font-size: 13px !important;
+  color: #2D2926 !important;
+}
+
+.el-dropdown-menu__item:hover {
+  background-color: #F5F0E8 !important;
+  color: #B8865C !important;
+}
+
+/* --- Message / Notification --- */
+.el-message {
+  border-radius: 10px !important;
+  border: 1px solid #E5DDD2 !important;
+  box-shadow: 0 4px 8px -1px rgba(120, 100, 80, 0.08), 0 2px 4px -2px rgba(120, 100, 80, 0.05) !important;
+}
+
+.el-message--success {
+  --el-message-bg-color: #EBF3EA;
+  --el-message-border-color: #C1D7C0;
+  --el-message-text-color: #4A7349;
+}
+
+.el-message--error {
+  --el-message-bg-color: #FAEAEA;
+  --el-message-border-color: #EDC0C0;
+  --el-message-text-color: #A84848;
+}
+
+.el-message--warning {
+  --el-message-bg-color: #FBF4E8;
+  --el-message-border-color: #F2DFBD;
+  --el-message-text-color: #B8863E;
+}
+
+.el-message--info {
+  --el-message-bg-color: #F5F2EF;
+  --el-message-border-color: #DDD6D0;
+  --el-message-text-color: #6E635A;
+}
+
+/* --- Popconfirm --- */
+.el-popconfirm {
+  border-radius: 10px !important;
+}
+
+/* --- Popover --- */
+.el-popover {
+  border: 1px solid #E5DDD2 !important;
+  border-radius: 10px !important;
+}
+
+/* --- Loading --- */
+.el-loading-mask {
+  background-color: rgba(250, 249, 245, 0.8) !important;
+}
+
+.el-loading-spinner .circular .path {
+  stroke: #B8865C !important;
+}
+
+/* --- Breadcrumb --- */
+.el-breadcrumb__inner a:hover,
+.el-breadcrumb__inner.is-link:hover {
+  color: #B8865C !important;
+}
+
+/* --- Checkbox --- */
+.el-checkbox__input.is-checked .el-checkbox__inner {
+  background-color: #B8865C !important;
+  border-color: #B8865C !important;
+}
+
+.el-checkbox__input.is-checked + .el-checkbox__label {
+  color: #B8865C !important;
+}
+
+/* --- Tree --- */
+.el-tree-node.is-current > .el-tree-node__content {
+  background-color: #F5F0E8 !important;
+  color: #B8865C !important;
+}
+
+.el-tree-node__content:hover {
+  background-color: #F5F0E8 !important;
+}
+
+/* --- Date Picker --- */
+.el-picker-panel {
+  border: 1px solid #E5DDD2 !important;
+  border-radius: 10px !important;
+}
+
+.el-date-table td.current:not(.disabled) .el-date-table-cell__text {
+  background-color: #B8865C !important;
+}
+
+.el-date-table td.today .el-date-table-cell__text {
+  color: #B8865C !important;
+}
+
+/* --- Timeline --- */
+.el-timeline-item__tail {
+  border-left-color: #E5DDD2 !important;
+}
+
+.el-timeline-item__node--primary {
+  background-color: #B8865C !important;
+}
+
+/* --- Upload --- */
+.el-upload--picture-card:hover,
+.el-upload-dragger:hover {
+  border-color: #B8865C !important;
+}
+
+/* --- Scrollbar (Webkit) --- */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: #D4CCC0;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: #9B9485;
+}
+
+/* ============================================
+   Dark Mode - Claude Warm Dark
+   ============================================ */
+
+html.dark {
+  --claude-bg: #1A1816;
+  --claude-bg-muted: #232120;
+  --claude-bg-card: #2A2725;
+  --claude-bg-warm: #302D2A;
+  --claude-text-primary: #F5F0E8;
+  --claude-text-secondary: #DDD5C8;
+  --claude-text-muted: #9B9485;
+  --claude-text-light: #7C7468;
+  --claude-accent-primary: #D4B896;
+  --claude-accent-hover: #CEAA82;
+  --claude-border: #3D3835;
+  --claude-border-light: #33302D;
+  --claude-sidebar-bg: #232120;
+  --claude-sidebar-border: #3D3835;
+  --claude-shadow-sm: 0 1px 3px 0 rgba(0, 0, 0, 0.2);
+  --claude-shadow-md: 0 4px 8px -1px rgba(0, 0, 0, 0.25);
+}
+
+html.dark body {
+  background-color: #1A1816;
+  color: #F5F0E8;
+}
+
+/* ============================================
+   Transition helpers
+   ============================================ */
+.el-button,
+.el-input__wrapper,
+.el-card,
+.el-dialog,
+.el-tag,
+.el-menu-item,
+.el-sub-menu__title {
+  transition: all 0.2s ease !important;
+}
